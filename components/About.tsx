@@ -38,7 +38,7 @@ export function About() {
                 <div className="overflow-hidden rounded-sm border border-[#D6B46A]/30 bg-[#171717] p-3">
                   <div className="aspect-square overflow-hidden rounded-sm bg-[#0B0B0B]">
                     <img
-                      src={STUDIO_CONFIG.logoPath}
+                      src={`${import.meta.env.BASE_URL}${STUDIO_CONFIG.logoPath.replace(/^\/+/, '')}`}
                       alt="NOOR EDITS Creative Ad Studio monogram and brand emblem"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
