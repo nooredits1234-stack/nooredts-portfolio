@@ -10,12 +10,17 @@ export function Hero({ onSelectProject }: HeroProps) {
   const secondaryLeft = PROJECTS.find((p) => p.id === 'forma-atelier') ?? PROJECTS[3];
   const secondaryRight = PROJECTS.find((p) => p.id === 'crumbs-the-bakers') ?? PROJECTS[0];
 
+  // Correct asset paths for GitHub Pages
+  const assetUrl = (path?: string) =>
+    path
+      ? `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+      : undefined;
+
   return (
     <section
       id="home"
       className="relative min-h-[100svh] flex items-center overflow-hidden bg-[#0B0B0B] pt-24 pb-16 lg:pt-28 lg:pb-20"
     >
-      {/* Subtle atmospheric cinematic lighting & gold radial accents */}
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
@@ -25,7 +30,6 @@ export function Hero({ onSelectProject }: HeroProps) {
         }}
       />
 
-      {/* Subtle architectural hairline grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         aria-hidden="true"
@@ -38,12 +42,14 @@ export function Hero({ onSelectProject }: HeroProps) {
 
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Editorial Headline & Actions */}
+
+          {/* Left Column */}
           <div className="lg:col-span-6 xl:col-span-6">
             <div className="mb-6 flex items-center gap-3 text-[12px] tracking-[0.22em] text-[#D6B46A]">
               <span className="h-px w-8 bg-[#D6B46A]/65" aria-hidden="true" />
               <span>
-                {STUDIO_CONFIG.brandName} <span className="mx-1.5 text-[#D6B46A]/50">|</span>{' '}
+                {STUDIO_CONFIG.brandName}
+                <span className="mx-1.5 text-[#D6B46A]/50">|</span>
                 {STUDIO_CONFIG.categoryLabel}
               </span>
             </div>
@@ -53,7 +59,9 @@ export function Hero({ onSelectProject }: HeroProps) {
               style={{ textWrap: 'balance' }}
             >
               Turning Ideas Into{' '}
-              <span className="italic text-gold-gradient font-normal">Visual Stories.</span>
+              <span className="italic text-gold-gradient font-normal">
+                Visual Stories.
+              </span>
             </h1>
 
             <p className="mt-7 max-w-xl text-[16px] sm:text-[17px] leading-[1.7] text-[#A7A29A]">
@@ -78,7 +86,6 @@ export function Hero({ onSelectProject }: HeroProps) {
               </a>
             </div>
 
-            {/* Quiet studio metadata strip — zero pills, pure editorial typography */}
             <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#F5F0E6]/10 pt-6 text-[13px] text-[#A7A29A]">
               <span>Based in Pakistan</span>
               <span className="text-[#D6B46A]/50" aria-hidden="true">·</span>
@@ -88,10 +95,11 @@ export function Hero({ onSelectProject }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Curated Real-Commercial Visual Triptych */}
+          {/* Right Column: Commercial Visuals */}
           <div className="lg:col-span-6 xl:col-span-6">
             <div className="relative mx-auto max-w-[540px] lg:max-w-none">
               <div className="grid grid-cols-12 items-center gap-3 sm:gap-4">
+
                 {/* Secondary Left Reel */}
                 <button
                   type="button"
@@ -100,18 +108,20 @@ export function Hero({ onSelectProject }: HeroProps) {
                   aria-label={`Watch ${secondaryLeft.title} commercial`}
                 >
                   <img
-                    src={secondaryLeft.posterSrc}
+                    src={assetUrl(secondaryLeft.posterSrc)}
                     alt={`${secondaryLeft.title} fashion commercial frame`}
-                    referrerPolicy="no-referrer"
+                    loading="eager"
                     className="h-full w-full object-cover opacity-75 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
                   />
+
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/80 via-transparent to-[#0B0B0B]/20" />
+
                   <span className="absolute bottom-2.5 left-2.5 right-2.5 truncate text-left text-[10px] tracking-[0.12em] text-[#F5F0E6]/90">
                     {secondaryLeft.title}
                   </span>
                 </button>
 
-                {/* Primary Hero Focal Commercial Frame */}
+                {/* Primary Hero Commercial */}
                 <button
                   type="button"
                   onClick={() => onSelectProject(featured)}
@@ -120,22 +130,23 @@ export function Hero({ onSelectProject }: HeroProps) {
                 >
                   {featured.videoSrc ? (
                     <video
-                      src={featured.videoSrc}
-                      poster={featured.posterSrc}
+                      src={assetUrl(featured.videoSrc)}
+                      poster={assetUrl(featured.posterSrc)}
                       autoPlay
                       muted
                       loop
                       playsInline
+                      preload="auto"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (
                     <img
-                      src={featured.posterSrc}
+                      src={assetUrl(featured.posterSrc)}
                       alt={`${featured.title} commercial frame`}
-                      referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
                   )}
+
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/85 via-[#0B0B0B]/10 to-transparent" />
 
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -148,6 +159,7 @@ export function Hero({ onSelectProject }: HeroProps) {
                     <div className="text-[11px] tracking-[0.16em] text-[#D6B46A]">
                       {featured.number} · {featured.category}
                     </div>
+
                     <div className="mt-1 font-serif-display text-2xl font-medium tracking-[0.04em] text-[#F5F0E6]">
                       {featured.title}
                     </div>
@@ -162,19 +174,23 @@ export function Hero({ onSelectProject }: HeroProps) {
                   aria-label={`Watch ${secondaryRight.title} commercial`}
                 >
                   <img
-                    src={secondaryRight.posterSrc}
+                    src={assetUrl(secondaryRight.posterSrc)}
                     alt={`${secondaryRight.title} bakery commercial frame`}
-                    referrerPolicy="no-referrer"
+                    loading="eager"
                     className="h-full w-full object-cover opacity-75 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
                   />
+
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/80 via-transparent to-[#0B0B0B]/20" />
+
                   <span className="absolute bottom-2.5 left-2.5 right-2.5 truncate text-left text-[10px] tracking-[0.12em] text-[#F5F0E6]/90">
                     {secondaryRight.title}
                   </span>
                 </button>
+
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
