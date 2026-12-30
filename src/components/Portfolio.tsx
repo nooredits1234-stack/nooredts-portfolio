@@ -60,12 +60,18 @@ function ProjectCard({
         {project.videoSrc ? (
           <>
             <img
-              src={project.posterSrc}
-              alt={`${project.title} — ${project.style}`}
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
+  src={
+    project.posterSrc
+      ? project.posterSrc.startsWith('/')
+        ? `${import.meta.env.BASE_URL}${project.posterSrc.slice(1)}`
+        : project.posterSrc
+      : undefined
+  }
+  alt={`${project.title} — ${project.style}`}
+  referrerPolicy="no-referrer"
+  loading="lazy"
+  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+/>
             <video
               ref={videoRef}
               src={project.videoSrc}
