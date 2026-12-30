@@ -149,7 +149,11 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
     ? `${import.meta.env.BASE_URL}${activeVideoSrc.slice(1)}`
     : activeVideoSrc
 }
-                  poster={!localPreviewUrls[project.id] ? project.posterSrc : undefined}
+                  poster={
+  !localPreviewUrls[project.id] && project.posterSrc
+    ? `${import.meta.env.BASE_URL}${project.posterSrc.replace(/^\//, '')}`
+    : undefined
+}
                   playsInline
                   loop
                   muted={isMuted}
