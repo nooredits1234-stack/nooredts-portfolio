@@ -144,7 +144,11 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
               <>
                 <video
                   ref={videoRef}
-                  src={activeVideoSrc}
+                  src={
+  activeVideoSrc?.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${activeVideoSrc.slice(1)}`
+    : activeVideoSrc
+}
                   poster={!localPreviewUrls[project.id] ? project.posterSrc : undefined}
                   playsInline
                   loop
