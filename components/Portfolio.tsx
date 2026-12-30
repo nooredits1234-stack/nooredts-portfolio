@@ -21,7 +21,7 @@ function ProjectCard({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hovered, setHovered] = useState(false);
-
+const [videoReady, setVideoReady] = useState(false);
   const handleMouseEnter = () => {
     setHovered(true);
     if (videoRef.current && project.videoSrc) {
@@ -71,14 +71,15 @@ function ProjectCard({
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             <video
-              ref={videoRef}
+              ref={videoRef} 
+              onCanPlay={() => setVideoReady(true)}
               src={project.videoSrc}
               muted
               loop
               playsInline
               preload="none"
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-                hovered ? 'opacity-100' : 'opacity-0'
+                hovered && videoReady ? 'opacity-100' : 'opacity-0'
               }`}
             />
           </>
