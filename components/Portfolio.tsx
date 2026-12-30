@@ -60,7 +60,11 @@ function ProjectCard({
         {project.videoSrc ? (
           <>
             <img
-              src={project.posterSrc}
+              src={
+  project.posterSrc
+    ? `${import.meta.env.BASE_URL}${project.posterSrc.replace(/^\//, '')}`
+    : undefined
+}
               alt={`${project.title} — ${project.style}`}
               referrerPolicy="no-referrer"
               loading="lazy"
