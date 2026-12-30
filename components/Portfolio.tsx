@@ -68,7 +68,7 @@ const [videoReady, setVideoReady] = useState(false);
               alt={`${project.title} — ${project.style}`}
               referrerPolicy="no-referrer"
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="absolute inset-0 h-full w-full object-cover"
             />
             <video
               ref={videoRef} 
@@ -78,9 +78,7 @@ const [videoReady, setVideoReady] = useState(false);
               loop
               playsInline
               preload="none"
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-                hovered && videoReady ? 'opacity-100' : 'opacity-0'
-              }`}
+              className="hidden"
             />
           </>
         ) : (
