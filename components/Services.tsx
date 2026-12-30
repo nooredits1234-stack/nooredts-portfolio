@@ -51,7 +51,7 @@ export function Services() {
                   ) : (
                     <>
                       <img
-                        src={service.image}
+                        src={`${import.meta.env.BASE_URL}${service.image.replace(/^\/+/, '')}`}
                         alt={service.imageAlt}
                         referrerPolicy="no-referrer"
                         loading="lazy"
