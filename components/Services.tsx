@@ -36,7 +36,7 @@ export function Services() {
                     <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_center,rgba(214,180,106,0.12)_0%,#0E0E0D_75%)] p-5">
                       <div className="relative h-full aspect-[9/16] overflow-hidden rounded-sm border border-[#D6B46A]/35 shadow-2xl">
                         <img
-                          src={service.image}
+                          src={`${import.meta.env.BASE_URL}${service.image.replace(/^\/+/, '')}`}
                           alt={service.imageAlt}
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover"
